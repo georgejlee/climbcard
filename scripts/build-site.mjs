@@ -5,11 +5,29 @@
 //
 //   node scripts/build-site.mjs [out-dir]     (default: _site)
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
+
+/**
+ * The link-preview tags (description, Open Graph, Twitter card) from web/index.html, between its
+ * social:start and social:end comments. Link crawlers read the front page and don't follow its
+ * redirect, so the front page needs the same tags.
+ */
+function socialTags() {
+  const page = readFileSync(resolve(ROOT, 'web', 'index.html'), 'utf8');
+  const m = /<!-- social:start -->([\s\S]*?)<!-- social:end -->/.exec(page);
+  if (!m) throw new Error('web/index.html has no social:start / social:end block');
+  // One tag per line, however the formatter wrapped them in the page.
+  return m[1]
+    .split('<')
+    .map((tag) => tag.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .map((tag) => `  <${tag}`)
+    .join('\n');
+}
 
 /** Write the site into `out` (emptied first). */
 export function buildSite(out) {
@@ -25,6 +43,7 @@ export function buildSite(out) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climbcard</title>
+${socialTags()}
   <meta http-equiv="refresh" content="0; url=web/">
 </head>
 <body><p><a href="web/">Open Climbcard</a></p></body>

@@ -17,6 +17,21 @@ test('built site: every import and import.meta.url path resolves inside it', () 
   const out = mkdtempSync(join(tmpdir(), 'rp-site-'));
   try {
     buildSite(out);
+    // Link previews: the front page (the shared address) carries the tags, and the image exists.
+    const front = readFileSync(join(out, 'index.html'), 'utf8');
+    for (const tag of [
+      'og:title',
+      'og:description',
+      'og:image',
+      'twitter:card',
+      'name="description"',
+    ])
+      assert.ok(front.includes(tag), `front page has ${tag}`);
+    const image = /property="og:image" content="https:\/\/[^/]+\/climbcard\/([^"]+)"/.exec(front);
+    assert.ok(
+      image && existsSync(join(out, image[1])),
+      `preview image ${image?.[1]} is in the site`,
+    );
     assert.ok(
       existsSync(join(out, 'index.html')) &&
         existsSync(join(out, 'web', 'index.html')) &&
