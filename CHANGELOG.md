@@ -21,4 +21,4 @@ First public release.
 - **Web page** that runs the same engine in the browser, with sample climbs under "Try an example"
   and a first-run example rider.
 - **Miles and feet, or kilometres and metres.**
-- **Installable command line** (`ride-planner`), a static site for GitHub Pages, and CI.
+- **Installable command line** (`climbcard`), a static site for GitHub Pages, and CI.

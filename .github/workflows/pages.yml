@@ -1,7 +1,7 @@
 name: Web page (GitHub Pages)
 
-# Publishes the web page, the engine and the sample rides as a static site. Turn it on once in the
-# repository: Settings -> Pages -> Source: GitHub Actions. Ride files people open on the page are
+# Publishes the web page, the engine and the sample rides as a static site. Turn it on once the
+# repository is public: Settings -> Pages -> Source: GitHub Actions. Ride files people open on the page are
 # read in their own browser and never uploaded.
 
 on:
@@ -33,6 +33,8 @@ jobs:
           path: _site
   deploy:
     needs: build
+    # GitHub Pages needs the repository to be public (on a free plan) and Pages turned on.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

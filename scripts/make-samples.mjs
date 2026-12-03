@@ -86,7 +86,7 @@ for (const s of SAMPLES) {
     })
     .join('\n');
   const note =
-    `Sample ride for ride-planner, made by scripts/make-samples.mjs from fixtures/${s.fixture}: ` +
+    `Sample ride for Climbcard, made by scripts/make-samples.mjs from fixtures/${s.fixture}: ` +
     `${f.source} No GPS positions.`;
   const ns = 'http://www.garmin.com/xmlschemas';
   const tcd =

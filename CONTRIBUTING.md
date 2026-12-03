@@ -7,7 +7,7 @@ Thanks for helping. The most useful contributions right now:
   - your profile numbers;
   - what the plan said and what you rode.
 
-  `ride-planner check` on the ride gives the model's time at your own power, which helps. Please
+  `climbcard check` on the ride gives the model's time at your own power, which helps. Please
   don't attach files with GPS positions unless you're happy for them to be public.
 - **Bugs** in reading FIT, TCX or GPX files from other devices.
 - **Documentation** that would have helped you get started.
@@ -17,11 +17,11 @@ Thanks for helping. The most useful contributions right now:
 You need Node.js 20 or newer. There are no dependencies to install.
 
 ```bash
-git clone https://github.com/georgejlee/ride-planner.git
+git clone https://github.com/georgejlee/climbcard.git
 ```
 
 ```bash
-cd ride-planner && npm test
+cd climbcard && npm test
 ```
 
 `npm run web` serves the web page at <http://127.0.0.1:8417/web/>. It runs the same engine files

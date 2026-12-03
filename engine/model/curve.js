@@ -1,7 +1,7 @@
 // Power curve and the day's ceiling from a ride (design §4.4, §6.5; appendix A.3).
 //
 // Bests are mean-maximal power (W) over sliding windows of a 1 Hz series. Long-effort points (np)
-// are whole efforts' NP from `rp ceiling`: NP over a window inside a longer ride mixes a hard hour
+// are whole efforts' NP from `climbcard ceiling`: NP over a window inside a longer ride mixes a hard hour
 // with easy riding and overstates what the rider could hold. curveAt() reads between points in
 // log-duration.
 

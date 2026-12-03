@@ -1,4 +1,4 @@
-# How Ride Planner compares
+# How Climbcard compares
 
 Researched on 1 December 2026 from each tool's own website, documentation and help pages, with
 reviews where the official pages say nothing. Features and prices change. If something here is wrong
@@ -9,7 +9,7 @@ course plan.
 
 | Tool | Price, licence | Runs on · account | Section plan for a course | W′ / reserve in the plan | Day-to-day range | In-ride guidance | Wind | Drafting | Export to head unit | Ride analysis | AI |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **Ride Planner** | Free; MIT | Browser or Node, local · no account | ✓ power and lap time per section | ✓ W′ balance, with a low-day floor | ✓ low / normal / good from your recent ceiling fits | Heart-rate checks written into the plan (not on the device yet) | – | – | – (planned) | Plan against ridden only | None: rules only |
+| **Climbcard** | Free; MIT | Browser or Node, local · no account | ✓ power and lap time per section | ✓ W′ balance, with a low-day floor | ✓ low / normal / good from your recent ceiling fits | Heart-rate checks written into the plan (not on the device yet) | – | – | – (planned) | Plan against ridden only | None: rules only |
 | **Best Bike Split** | Freemium (one plan, NP model only); paid about $119/year; closed | Web, iOS · account, cloud | ✓ power and speed per segment | ? (power limits and a TSS cap; no W′ documented) | Partly: what-if tools | ✓ live targets | ✓ | ? | ✓ Garmin, Wahoo ELEMNT (some models), Hammerhead Karoo | Partly: CdA, plan against actual | ✓ |
 | **Garmin Power Guide** (and ClimbPro) | Comes with an Edge and a power meter; closed | Edge and Garmin Connect · account | ✓ terrain sections of 200 m or more | – (FTP-based) | Partly: a 10-step effort slider | ✓ section targets on the device; ClimbPro shows what's left of each climb | ? | – | Built in | Partly: power curve, training load | None for pacing |
 | **myWindsock** | Freemium; paid about $13–30/year; closed | Web, iOS · account | Partly: intervals you draw, and paid "optimum power plans" | Partly: W′ balance planning tools | ? | Partly: Virtual Partner file | ✓ (its core feature) | ? | Partly: Virtual Partner (beta) | Partly: weather, CdA, W′ balance | Partly |
@@ -19,7 +19,7 @@ course plan.
 | **WKO5** | One-time purchase; closed | Desktop · syncs with a TrainingPeaks account | – | n/a | – | – | n/a | n/a | – | ✓ power-duration model, FRC | None marketed |
 | **TrainingPeaks** | Free basic; Premium about $135/year; closed | Web, mobile · account | – | n/a | – | Workouts only | n/a | n/a | Workouts only | ✓ performance charts, power-duration model | Partly: workouts from text |
 
-## What's different about Ride Planner
+## What's different about Climbcard
 
 None of the tools above builds low, normal and good-day versions of a plan from the rider's own
 recent efforts. None gives heart-rate checkpoints that say when to switch between them. The closest
@@ -28,14 +28,14 @@ are:
 - Best Bike Split's what-if tools;
 - Xert's live targets, which follow its own fatigue model.
 
-Ride Planner is also the only one here that makes a course plan without an account or an upload.
+Climbcard is also the only one here that makes a course plan without an account or an upload.
 
-The others do things Ride Planner doesn't. Use them alongside it:
+The others do things Climbcard doesn't. Use them alongside it:
 - **Wind and whole-course plans:** Best Bike Split and myWindsock.
 - **Live targets on the head unit:** Garmin Power Guide, Best Bike Split and Xert. Xert's Segment
   Hunter is the strongest live pacing for a climb.
 - **Training analysis:** intervals.icu, GoldenCheetah, WKO5 and TrainingPeaks. Their CP and W′ fits
-  and power curves make good numbers for a Ride Planner profile.
+  and power curves make good numbers for a Climbcard profile.
 
 ## Notes and sources
 

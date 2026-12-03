@@ -115,6 +115,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(1);
   });
   server.listen(port, HOST, () =>
-    console.log(`Ride Planner: http://${HOST}:${port}/web/  (local only; Ctrl-C stops it)`),
+    console.log(`Climbcard: http://${HOST}:${port}/web/  (local only; Ctrl-C stops it)`),
   );
 }

@@ -24,10 +24,10 @@ export function buildSite(out) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ride Planner</title>
+  <title>Climbcard</title>
   <meta http-equiv="refresh" content="0; url=web/">
 </head>
-<body><p><a href="web/">Open Ride Planner</a></p></body>
+<body><p><a href="web/">Open Climbcard</a></p></body>
 </html>
 `,
   );

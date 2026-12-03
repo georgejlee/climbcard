@@ -11,7 +11,7 @@ Name, Strava segment link if there is one, length and climbing.
 Total mass, ceiling (CP), W′, CdA, and how you got them.
 
 **What the plan said, and what you rode**
-Predicted time and targets; your time and average power or NP. The output of `ride-planner check`
+Predicted time and targets; your time and average power or NP. The output of `climbcard check`
 on the ride helps most.
 
 **Conditions**

@@ -25,7 +25,7 @@ number came from**.
 
 | Field | Meaning |
 |---|---|
-| `cp.fits` | Ceiling fits from your own hard efforts, one per line, as `ride-planner ceiling` prints them: `{ "date", "ride", "cp", "wpJ", "durS", "tempC", "emptied" }`. Mark one `"use": false` to keep it on record without counting it. |
+| `cp.fits` | Ceiling fits from your own hard efforts, one per line, as `climbcard ceiling` prints them: `{ "date", "ride", "cp", "wpJ", "durS", "tempC", "emptied" }`. Mark one `"use": false` to keep it on record without counting it. |
 | `cp.range.recentDays` | How far back fits count, from the newest one (default 120 days). |
 | `cp.range.minHalfWidth` | The narrowest the range gets: normal ± this, in watts (default 5). |
 | `cp.normal`, `cp.low` | Optional. With fewer than three fits, normal is good − 5 and low is good − 10. A value marked `"pinned": true` always wins over the fits. On the web page, typing a ceiling pins it, and emptying the field goes back to the fits. |
@@ -43,14 +43,14 @@ as a starting point.
 
 | Field | Meaning | Typical |
 |---|---|---|
-| `WpJ` | W′: the anaerobic reserve above your ceiling, in joules. The plan tracks it section by section. | 15,000–22,000. `ride-planner ceiling` reports what each effort implies at W′ ± 4 kJ, and a power-duration fit in intervals.icu, GoldenCheetah or WKO5 also estimates it. |
+| `WpJ` | W′: the anaerobic reserve above your ceiling, in joules. The plan tracks it section by section. | 15,000–22,000. `climbcard ceiling` reports what each effort implies at W′ ± 4 kJ, and a power-duration fit in intervals.icu, GoldenCheetah or WKO5 also estimates it. |
 | `kickOverCP` | How far over the ceiling the finish kick goes, in watts. | 60 |
 
 ## Long climbs
 
 | Field | Meaning |
 |---|---|
-| `powerCurve.points` | Your best power by duration. `{ "s": 300, "W": 268 }` points come from `ride-planner curve` and cap the finish kick at 95% of your best for its length. `{ "s": 3578, "np": 233 }` points are whole long efforts from `ride-planner ceiling`. On climbs over 40 minutes, the plan's NP is held to what these say you can hold for that long. |
+| `powerCurve.points` | Your best power by duration. `{ "s": 300, "W": 268 }` points come from `climbcard curve` and cap the finish kick at 95% of your best for its length. `{ "s": 3578, "np": 233 }` points are whole long efforts from `climbcard ceiling`. On climbs over 40 minutes, the plan's NP is held to what these say you can hold for that long. |
 | `longEffort.fadePct` | An extra allowance off the long-effort ceiling, as a fraction. Use 0 when your long bests already include your fade, and 0.02–0.03 when they were well paced and didn't fade. |
 | `longEffortK` | Used only without long efforts on the curve: past 40 minutes the ceiling falls by k·ln(time / 40 min). The default 0.075 gives about 5% off at 80 minutes. |
 
@@ -90,7 +90,7 @@ defaults were fitted to one rider's race cards. If they call your days wrong, ch
 If you have a file with power from a climb you rode, compare the model with what you did:
 
 ```bash
-node cli/rp.js check --file my-ride.fit --lap 2 --rider my-profile.json --temp 18
+node cli/climbcard.js check --file my-ride.fit --lap 2 --rider my-profile.json --temp 18
 ```
 
 It prints the model's time at your own power against the time you rode, and the "climbing scale" that

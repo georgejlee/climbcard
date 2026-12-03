@@ -1,8 +1,8 @@
 // One plan request, start to finish: ride samples + segment + sections + rider + conditions ->
-// plan. These are the steps `rp plan` runs (cli/rp.js loadCourse and cmdPlan), as pure functions
+// plan. These are the steps `climbcard plan` runs (cli/climbcard.js loadCourse and cmdPlan), as pure functions
 // the web worker can call. Plain JSON in and out, so a request can cross postMessage.
 //
-// Keep this in step with cli/rp.js until the command line calls it too.
+// Keep this in step with cli/climbcard.js until the command line calls it too.
 
 import { findSegment } from '../course/find.js';
 import { buildCourse, scaleCourse, scaleElevation } from '../course/build.js';

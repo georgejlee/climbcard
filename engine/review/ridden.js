@@ -1,4 +1,4 @@
-// Plan against ridden, for a course built from the same file (what `rp check` prints, plus a
+// Plan against ridden, for a course built from the same file (what `climbcard check` prints, plus a
 // section-by-section table). Aligning another ride by position isn't built yet.
 
 import { courseFromRide } from '../plan/request.js';

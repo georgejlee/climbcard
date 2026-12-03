@@ -1,4 +1,4 @@
-// Ride Planner web page: inputs -> worker -> results. Plain ES modules; the engine runs in
+// Climbcard web page: inputs -> worker -> results. Plain ES modules; the engine runs in
 // worker.js. Inputs and the rider profile live in this browser's localStorage, the last ride file
 // in IndexedDB. The page shows the race card by default (targets, laps, reserve, checks, finish
 // kick); everything for checking the model is folded behind a click. What a viewer leaves open is
@@ -39,6 +39,8 @@ const LB = 0.45359237;
 
 // ---------- storage ----------
 // Every access is guarded: private windows and cleared storage must still work.
+// Storage names keep the project's old prefix so profiles saved before the rename to Climbcard
+// still load.
 const KEY_INPUTS = 'rp.web.inputs.v1';
 const KEY_RIDER = 'rp.web.rider.v1';
 const local = {
@@ -1345,7 +1347,7 @@ function rangeNote(ceil) {
   if (ceil.from !== 'fits')
     return (
       '<br><span class="muted">Good = the profile\'s good-day ceiling, normal 5 W under, ' +
-      'low 10 W under. Three ceiling fits from <code>rp ceiling</code> make this a range from ' +
+      'low 10 W under. Three ceiling fits from <code>climbcard ceiling</code> make this a range from ' +
       'your own rides.</span>'
     );
   const first = esc(fmtDay(ceil.fits[0].date));
@@ -1354,7 +1356,7 @@ function rangeNote(ceil) {
   return (
     `<br><span class="muted">From ${ceil.fits.length} ceiling fits, ${first}–${last} ` +
     `(${cps} W): median ${ceil.centre} ± ${ceil.halfWidth}. ` +
-    'Add one with <code>rp ceiling</code>.</span>'
+    'Add one with <code>climbcard ceiling</code>.</span>'
   );
 }
 
@@ -2027,7 +2029,7 @@ function riddenRow({ r }, canCompare) {
     r.elevation?.source === 'dem' ? " The model runs on your file's own elevation here." : '';
   const lead =
     'What you rode on this stretch of the file, against the model at your own power (what ' +
-    `<code>rp check</code> prints) and section by section against this plan.${dem}`;
+    `<code>climbcard check</code> prints) and section by section against this plan.${dem}`;
   return `<details id="ridden-block"${wantRidden ? ' open' : ''}><summary>${title}${hint}</summary>
       <div class="more-body"><p class="lead">${lead}</p>
       <div id="ridden-out"></div></div></details>`;

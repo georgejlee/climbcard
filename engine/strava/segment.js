@@ -37,7 +37,7 @@ export function stravaClient({
     const token = await getAccessToken();
     const r = await fetchFn(`${baseUrl}${path}`, { headers: { Authorization: `Bearer ${token}` } });
     if (r.status === 401)
-      throw new Error('Strava refused the token (401). Run "rp strava auth" again.');
+      throw new Error('Strava refused the token (401). Run "climbcard strava auth" again.');
     if (r.status === 404) throw new Error('Strava has no such segment, or it is private (404).');
     if (r.status === 429)
       throw new Error('Strava rate limit reached (429). Try again in 15 minutes.');

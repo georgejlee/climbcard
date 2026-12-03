@@ -137,7 +137,7 @@ on the day: each × (1 − h(T)),   h(T) = 0 for T ≤ T0, else k1·(T − T0), 
 
 ### Climbing scale
 
-On a ride with power, `rp check` finds the κ that makes the dynamic model's time match the ridden
+On a ride with power, `climbcard check` finds the κ that makes the dynamic model's time match the ridden
 time. κ = 1 means mass, power meter and elevation agree; it is reported, never applied silently.
 
 ## A.4 Sectioning

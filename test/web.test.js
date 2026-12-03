@@ -136,7 +136,7 @@ test('plan request: automatic sections report how many typed boundaries they mat
   assert.ok(a.auto.matched.hits >= 9, `${a.auto.matched.hits} of ${a.auto.matched.of}`);
 });
 
-test('plan against ridden: totals match rp check, sections add up to the ridden time', () => {
+test('plan against ridden: totals match climbcard check, sections add up to the ridden time', () => {
   const rd = riddenFromRide(samples, req, out.plan.sections);
   assert.ok(Math.abs(rd.ridden.time - (27 * 60 + 9)) < 1, `ridden ${rd.ridden.time}`);
   assert.equal(rd.runs.length, 3);

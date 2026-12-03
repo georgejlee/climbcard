@@ -137,7 +137,7 @@ The day-to-day range is the most useful number to get right. Every hard climb yo
 evidence for it:
 
 ```bash
-node cli/rp.js ceiling --file todays-race.fit --lap 2 --rider my-profile.json --temp 14 --name "Old La Honda"
+node cli/climbcard.js ceiling --file todays-race.fit --lap 2 --rider my-profile.json --temp 14 --name "Old La Honda"
 ```
 
 It prints a line like

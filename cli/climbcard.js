@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Ride Planner command line. `ride-planner --help` (or `node cli/rp.js --help`) lists the commands.
+// Climbcard command line. `climbcard --help` (or `node cli/climbcard.js --help`) lists the commands.
 //
-//   node cli/rp.js plan  --file ride.tcx --segment "length=4.027mi,start=850ft,end=1934ft" \
+//   node cli/climbcard.js plan  --file ride.tcx --segment "length=4.027mi,start=850ft,end=1934ft" \
 //                        --sections examples/mt-charlie-sections.json --rider my-profile.json \
 //                        [--auto] [--mode dynamic|steady] [--temp 13] [--cap 29] [--mass-start]
 //                        [--json out.json]
-//   node cli/rp.js check --file ride.tcx --segment "..." --rider ... [--temp 24] [--cap 28]
-//   node cli/rp.js laps  --file ride.fit
+//   node cli/climbcard.js check --file ride.tcx --segment "..." --rider ... [--temp 24] [--cap 28]
+//   node cli/climbcard.js laps  --file ride.fit
 //        List the laps, to pick one with --lap.
 //   Segment keys: length=, start=, end=, net= (net climb, Strava's "Elev Difference"), time=.
 //   --lap N      take the course from lap N (Garmin numbering) instead of searching by
@@ -18,16 +18,16 @@
 //                elevation from the file (default), from USGS 3DEP, or the file's with a DEM
 //                cross-check. A file with no altitude uses the DEM. --dem-provider opentopodata
 //                is the fallback. Lookups send only the course's coordinates and are cached
-//                (cli/paths.js: data/cache/ in a checkout, ~/.cache/ride-planner when installed).
-//   node cli/rp.js course --file route.gpx --whole [--elev both] [--segment ...]
+//                (cli/paths.js: data/cache/ in a checkout, ~/.cache/climbcard when installed).
+//   node cli/climbcard.js course --file route.gpx --whole [--elev both] [--segment ...]
 //        The course alone: length, climbing, start point, elevation checks.
-//   node cli/rp.js find  --file ride.tcx --segment "..."
+//   node cli/climbcard.js find  --file ride.tcx --segment "..."
 //        Show the best matching windows for a segment.
-//   node cli/rp.js strava setup --client-id N --client-secret S
+//   node cli/climbcard.js strava setup --client-id N --client-secret S
 //        Once, from your Strava API app.
-//   node cli/rp.js strava auth
+//   node cli/climbcard.js strava auth
 //        Once, signs in through a browser.
-//   node cli/rp.js strava segment <link or id>
+//   node cli/climbcard.js strava segment <link or id>
 //        Fetch and summarize; 7-day cache.
 //   --strava <link or id>
 //                with --file: place the segment on your own file by its start and end points
@@ -36,13 +36,13 @@
 //                Run Strava commands yourself: Strava API data must not reach an LLM.
 //   --start lat,lon --end lat,lon
 //                place the climb on your file by its end points, typed from a map.
-//   node cli/rp.js ceiling --file ride.fit (--lap N | --segment ... | --start/--end | --whole) \
+//   node cli/climbcard.js ceiling --file ride.fit (--lap N | --segment ... | --start/--end | --whole) \
 //                          [--wp 19000 | --rider profile.json] [--temp 12] [--name Diablo]
 //        The day's ceiling from a hard effort: the CP at which the reserve just empties, for W′
 //        and W′ ± 4 kJ, and whether the effort looks emptied. Prints a line for the profile's
 //        cp.fits. Efforts of 30 minutes or more also print a long-effort point (duration, NP)
 //        for powerCurve.
-//   node cli/rp.js curve --file a.fit [b.fit ...] [--json bests.json]
+//   node cli/climbcard.js curve --file a.fit [b.fit ...] [--json bests.json]
 //        Best average power by duration across ride files, for the profile's powerCurve (kick
 //        cap).
 
@@ -222,7 +222,7 @@ async function cmdStrava(a) {
     console.log(`${from}; Strava data expires in ${expiresIn(seg.fetchedAt)}.`);
     return;
   }
-  throw new Error('Use: rp strava setup | auth | segment <link or id>');
+  throw new Error('Use: climbcard strava setup | auth | segment <link or id>');
 }
 
 async function cmdCourse(a) {
@@ -369,7 +369,7 @@ async function cmdCeiling(a) {
   if (fit.durS > 3600)
     console.log(
       'Over an hour, CP and the reserve no longer describe the limit: use this effort as a ' +
-        'long-effort point on the power curve (rp curve), not as a ceiling fit.',
+        'long-effort point on the power curve (climbcard curve), not as a ceiling fit.',
     );
   const date = r.ride.start?.slice(0, 10) ?? null;
   const ride = a.name ?? basename(a.file ?? 'ride');
@@ -415,7 +415,7 @@ function cmdCurve(a) {
     console.log(`${pad(dur(b.s), 10)}${pad(b.W.toFixed(0), 8, true)}  ${b.wFrom}`);
   }
   console.log(
-    'Long-effort points (NP of a whole effort) come from rp ceiling, not from windows inside ' +
+    'Long-effort points (NP of a whole effort) come from climbcard ceiling, not from windows inside ' +
       'a ride.',
   );
   if (a.json) {
@@ -715,7 +715,7 @@ function rangeLines(p) {
   } else
     out.push(
       "Range: good = the profile's good-day ceiling (cp.good), normal 5 W under, low 10 W under. " +
-        'Three ceiling fits from rp ceiling make it a range from your own rides.',
+        'Three ceiling fits from climbcard ceiling make it a range from your own rides.',
     );
   if (p.env.heatCut > 0)
     out.push(`Heat: ${(p.env.heatCut * 100).toFixed(1)}% off for ${p.env.tempC} °C.`);
@@ -738,9 +738,9 @@ function rangeLines(p) {
 // The --help text, as it prints. A backslash at the end of a line joins it to the next (the first
 // one keeps the opening line whole); a doubled backslash prints one.
 const USAGE = `\
-Ride Planner: a section-by-section pacing plan for a climb, from a ride or route file.
+Climbcard: a section-by-section pacing plan for a climb, from a ride or route file.
 
-Usage: ride-planner <command> [options]        (from a checkout: node cli/rp.js <command> ...)
+Usage: climbcard <command> [options]        (from a checkout: node cli/climbcard.js <command> ...)
 
 Commands
   plan      The plan: strategy, pacing table, low/normal/good days, checks, finish.
@@ -768,12 +768,12 @@ if left out
   --name <text>  --json <out.json>
 
 Examples
-  ride-planner plan --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" \\
+  climbcard plan --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" \\
                     --sections examples/mt-charlie-sections.json --temp 13 --mass-start
-  ride-planner laps --file my-ride.fit
-  ride-planner web
+  climbcard laps --file my-ride.fit
+  climbcard web
 
-Docs: https://github.com/georgejlee/ride-planner#readme`;
+Docs: https://github.com/georgejlee/climbcard#readme`;
 
 async function cmdWeb(a) {
   const { createStaticServer, HOST, DEFAULT_PORT } = await import('../scripts/serve.mjs');
@@ -783,13 +783,13 @@ async function cmdWeb(a) {
     server.on('error', (e) =>
       reject(
         e.code === 'EADDRINUSE'
-          ? new Error(`Port ${port} is in use. Try: ride-planner web --port ${port + 1}`)
+          ? new Error(`Port ${port} is in use. Try: climbcard web --port ${port + 1}`)
           : e,
       ),
     );
     server.listen(port, HOST, resolve);
   });
-  console.log(`Ride Planner: http://${HOST}:${port}/web/  (local only; Ctrl-C stops it)`);
+  console.log(`Climbcard: http://${HOST}:${port}/web/  (local only; Ctrl-C stops it)`);
   await new Promise(() => {});
 }
 

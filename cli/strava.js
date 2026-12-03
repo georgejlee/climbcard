@@ -1,6 +1,6 @@
 // The Strava segment connector for the command line (design section 3.6). Node only.
 //
-// Your own API app's credentials and tokens live in ~/.config/ride-planner/strava.json (mode 600),
+// Your own API app's credentials and tokens live in ~/.config/climbcard/strava.json (mode 600),
 // outside the project. Fetched segments are cached in data/api-cache/strava/ (gitignored; the user
 // cache folder when installed as a package, cli/paths.js) and
 // purged after 7 days, as Strava's API Policy requires.
@@ -31,7 +31,7 @@ import {
   DEFAULT_BASE_URL,
 } from '../engine/strava/segment.js';
 
-const CONFIG_DIR = process.env.RP_CONFIG_DIR ?? join(homedir(), '.config', 'ride-planner');
+const CONFIG_DIR = process.env.CLIMBCARD_CONFIG_DIR ?? join(homedir(), '.config', 'climbcard');
 const CONFIG = join(CONFIG_DIR, 'strava.json');
 const CACHE_DIR = STRAVA_CACHE_DIR;
 const TOKEN_URL = 'https://www.strava.com/oauth/token';
@@ -48,7 +48,7 @@ function writeConfig(c) {
   chmodSync(CONFIG, 0o600);
 }
 
-/** rp strava setup --client-id N --client-secret S [--base-url U] */
+/** climbcard strava setup --client-id N --client-secret S [--base-url U] */
 export function stravaSetup(a) {
   const c = readConfig();
   const id = a['client-id'] ?? process.env.STRAVA_CLIENT_ID;
@@ -63,14 +63,14 @@ export function stravaSetup(a) {
   console.log(`Saved your Strava app credentials to ${CONFIG} (readable only by you).`);
   console.log(
     'In your app\'s settings, set "Authorization Callback Domain" to 127.0.0.1. ' +
-      'Then run: rp strava auth',
+      'Then run: climbcard strava auth',
   );
 }
 
-/** rp strava auth [--port 8723]: one-time sign-in through your browser, answered on 127.0.0.1. */
+/** climbcard strava auth [--port 8723]: one-time sign-in through your browser, answered on 127.0.0.1. */
 export async function stravaAuth(a) {
   const c = readConfig();
-  if (!c.client_id || !c.client_secret) throw new Error('Run "rp strava setup" first');
+  if (!c.client_id || !c.client_secret) throw new Error('Run "climbcard strava setup" first');
   const port = Number(a.port ?? 8723);
   const redirect = `http://127.0.0.1:${port}/callback`;
   const url = `${AUTH_URL}?client_id=${encodeURIComponent(c.client_id)}&redirect_uri=${encodeURIComponent(redirect)}&response_type=code&approval_prompt=auto&scope=read`;
@@ -89,7 +89,7 @@ export async function stravaAuth(a) {
         .writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' })
         .end(
           got
-            ? 'Ride Planner is connected to Strava. You can close this tab.'
+            ? 'Climbcard is connected to Strava. You can close this tab.'
             : `Strava sign-in failed: ${err ?? 'no code'}`,
         );
       srv.close();
@@ -134,7 +134,9 @@ async function tokenRequest(body) {
 async function accessToken() {
   const c = readConfig();
   if (!c.refresh_token)
-    throw new Error('Not connected to Strava. Run "rp strava setup", then "rp strava auth".');
+    throw new Error(
+      'Not connected to Strava. Run "climbcard strava setup", then "climbcard strava auth".',
+    );
   if (c.access_token && c.expires_at && c.expires_at - 60 > Date.now() / 1000)
     return c.access_token;
   const tok = await tokenRequest({

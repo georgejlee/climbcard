@@ -25,6 +25,6 @@ jobs:
         if: matrix.node == 22
         run: npm run format:check
       - name: CLI smoke test on a sample ride
-        run: node cli/rp.js plan --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" --sections examples/mt-charlie-sections.json --temp 13 --mass-start
+        run: node cli/climbcard.js plan --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" --sections examples/mt-charlie-sections.json --temp 13 --mass-start
       - name: Package contents
         run: npm pack --dry-run

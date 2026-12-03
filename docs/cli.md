@@ -1,11 +1,11 @@
 # Command line
 
 ```bash
-node cli/rp.js <command> [options]
+node cli/climbcard.js <command> [options]
 ```
 
-That's the form from a clone. Installed with `npm install -g ride-planner`, or run with
-`npx github:georgejlee/ride-planner`, the command is `ride-planner`. It needs Node.js 20 or newer and
+That's the form from a clone. Installed with `npm install -g climbcard`, or run with
+`npx github:georgejlee/climbcard`, the command is `climbcard`. It needs Node.js 20 or newer and
 nothing else. `--help` lists everything, and `--version` prints the version.
 
 | Command | What it does |
@@ -52,7 +52,7 @@ Elevation comes from the file by default:
 - `--dem-provider opentopodata` switches to a 10 m fallback service.
 
 Lookups send only the course's positions. Answers are cached in `data/cache/` in a clone, or in
-`~/.cache/ride-planner` when installed; set `RP_CACHE_DIR` to change it.
+`~/.cache/climbcard` when installed; set `CLIMBCARD_CACHE_DIR` to change it.
 
 ## Plan options
 
@@ -72,27 +72,27 @@ Lookups send only the course's positions. Answers are cached in `data/cache/` in
 ## Examples with the sample rides
 
 ```bash
-node cli/rp.js plan --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" --sections examples/mt-charlie-sections.json --temp 13 --mass-start
+node cli/climbcard.js plan --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" --sections examples/mt-charlie-sections.json --temp 13 --mass-start
 ```
 
 ```bash
-node cli/rp.js laps --file examples/diablo-north-gate.tcx
+node cli/climbcard.js laps --file examples/diablo-north-gate.tcx
 ```
 
 ```bash
-node cli/rp.js plan --file examples/diablo-north-gate.tcx --lap 2 --segment "time=36:27" --sections examples/diablo-north-gate-sections.json --temp 10 --cap 30 --mass-start
+node cli/climbcard.js plan --file examples/diablo-north-gate.tcx --lap 2 --segment "time=36:27" --sections examples/diablo-north-gate-sections.json --temp 10 --cap 30 --mass-start
 ```
 
 ```bash
-node cli/rp.js plan --file examples/mt-hamilton.tcx --lap 2 --sections examples/mt-hamilton-sections.json --temp 12 --cap 45 --units metric
+node cli/climbcard.js plan --file examples/mt-hamilton.tcx --lap 2 --sections examples/mt-hamilton-sections.json --temp 12 --cap 45 --units metric
 ```
 
 ```bash
-node cli/rp.js check --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" --temp 24
+node cli/climbcard.js check --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" --temp 24
 ```
 
 ```bash
-node cli/rp.js ceiling --file examples/diablo-north-gate.tcx --lap 2 --name "Diablo North Gate" --temp 11
+node cli/climbcard.js ceiling --file examples/diablo-north-gate.tcx --lap 2 --name "Diablo North Gate" --temp 11
 ```
 
 ## Building your profile from your rides
@@ -105,7 +105,7 @@ node cli/rp.js ceiling --file examples/diablo-north-gate.tcx --lap 2 --name "Dia
 - With three or more fits from the last 120 days, the day range is their median ± half their spread.
 
 ```bash
-node cli/rp.js ceiling --file my-race.fit --lap 2 --rider my-profile.json --temp 14 --name "Old La Honda"
+node cli/climbcard.js ceiling --file my-race.fit --lap 2 --rider my-profile.json --temp 14 --name "Old La Honda"
 ```
 
 `curve` finds your best average power for durations from 5 seconds to 100 minutes across many files.
@@ -114,7 +114,7 @@ that `ceiling` prints (the NP of a whole effort). NP over a window inside a long
 what you can hold.
 
 ```bash
-node cli/rp.js curve --file rides/*.fit --json bests.json
+node cli/climbcard.js curve --file rides/*.fit --json bests.json
 ```
 
 ## Strava segments
@@ -127,27 +127,27 @@ means a free app you register, so no shared key passes through this project.
 2. Run the setup and sign-in once:
 
 ```bash
-node cli/rp.js strava setup --client-id <id> --client-secret <secret>
+node cli/climbcard.js strava setup --client-id <id> --client-secret <secret>
 ```
 
 ```bash
-node cli/rp.js strava auth
+node cli/climbcard.js strava auth
 ```
 
 3. Use a segment:
 
 ```bash
-node cli/rp.js strava segment https://www.strava.com/segments/646647
+node cli/climbcard.js strava segment https://www.strava.com/segments/646647
 ```
 
 ```bash
-node cli/rp.js plan --file my-ride.fit --strava 646647 --sections my-sections.json --rider my-profile.json
+node cli/climbcard.js plan --file my-ride.fit --strava 646647 --sections my-sections.json --rider my-profile.json
 ```
 
 - **With `--file`,** the segment is placed on your own file by its start and end points. Your own
   geometry and elevation are used, and Strava's are checked against them.
 - **Without a file,** the course is Strava's own line and altitude. It expires after 7 days.
-- **Credentials and tokens** live in `~/.config/ride-planner/strava.json`, readable only by you.
+- **Credentials and tokens** live in `~/.config/climbcard/strava.json`, readable only by you.
 - **Fetched segments** are deleted after 7 days.
 - **Strava's API terms don't allow its data to be sent to AI tools.** Don't paste these commands'
   output into an AI chat.

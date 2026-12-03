@@ -1,4 +1,4 @@
-# Ride Planner: design
+# Climbcard: design
 
 How the planner works, from a ride file to the plan, and why each part is built the way it is.
 Equations and algorithms in full are in [appendix A](appendix-a-model.md).
@@ -73,7 +73,7 @@ rider profile ─► day ceilings (low, normal, good), long-effort ceiling, kick
 
 One engine, plain ES modules with no dependencies, serves two front ends:
 
-- **The command line** (`cli/rp.js`, installed as `ride-planner`) reads files from disk and prints
+- **The command line** (`cli/climbcard.js`, installed as `climbcard`) reads files from disk and prints
   the plan.
 - **The web page** (`web/`) runs the same engine in a Web Worker. It's a static page with no build
   step, served locally by `scripts/serve.mjs` or as a static site (`scripts/build-site.mjs`).
@@ -122,7 +122,7 @@ There are only two, and both are optional:
 ### 3.5 The Strava segment connector
 
 - **Your own key.** Each rider registers their own Strava API app, so no shared key passes through
-  the project. Its credentials and tokens are kept in `~/.config/ride-planner/strava.json` with mode
+  the project. Its credentials and tokens are kept in `~/.config/climbcard/strava.json` with mode
   600.
 - **Placing a segment.** The connector fetches a segment's start and end points, line and altitude.
   With a ride file, the segment is placed on the rider's own file by its end points, and the file's
@@ -156,7 +156,7 @@ field.
 The ceiling (critical power, CP) is the power the rider can sustain on the day. The planner works
 with three: low, normal and good.
 
-- **From ceiling fits.** These are efforts the rider rode all out, fitted with `ride-planner ceiling`
+- **From ceiling fits.** These are efforts the rider rode all out, fitted with `climbcard ceiling`
   (§6.5). With three or more fits dated within 120 days of the newest:
   - normal is their median;
   - low and good are the median ∓ half their spread, at least ±5 W.
@@ -183,7 +183,7 @@ second limit: the NP of everything before the finish may not exceed what the rid
 long.
 
 - **The limit comes from the power curve's whole-effort NP points:** the NP of complete hard efforts
-  of 30 minutes or more, as `ride-planner ceiling` reports them.
+  of 30 minutes or more, as `climbcard ceiling` reports them.
   - NP over a window inside a longer ride doesn't work here, because a hard hour inside a longer
     ride mixed with easy riding reads high.
   - Between points, the curve is read in log-duration. Past the last point it keeps falling at the
@@ -402,7 +402,7 @@ At each check the plan gives:
 
 ### 6.5 The ceiling from a hard effort
 
-`ride-planner ceiling` fits one effort. Given W′, it finds the CP at which the reserve, starting
+`climbcard ceiling` fits one effort. Given W′, it finds the CP at which the reserve, starting
 full, just touches zero at its lowest point
 ([appendix A.3](appendix-a-model.md#a3-calibration)). It reports:
 - **The fit at W′ − 4 kJ and W′ + 4 kJ as well.** CP and W′ trade off, and one effort can't separate
@@ -413,7 +413,7 @@ full, just touches zero at its lowest point
   on the day, not its ceiling.
 
 Efforts of 30 minutes or more also give a whole-effort NP point for the power curve (§4.4).
-`ride-planner curve` finds best average power by duration across files, for the kick cap.
+`climbcard curve` finds best average power by duration across files, for the kick cap.
 
 ## 7. The strategy in words
 
@@ -446,7 +446,7 @@ plan sees it.
 
 ## 8. Outputs
 
-- **`ride-planner plan`** prints the strategy, then:
+- **`climbcard plan`** prints the strategy, then:
   - the pacing table: section, grade, target range, lap time, reserve left;
   - where to press lap;
   - the three days and where the range came from;

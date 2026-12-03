@@ -1,16 +1,16 @@
 {
-  "name": "ride-planner",
+  "name": "climbcard",
   "version": "0.1.0",
-  "description": "Local, open-source pacing plans for climbs and hill-climb races: power targets by section, the anaerobic reserve, a low/normal/good-day range and heart-rate checks, from your own ride files. No account, no upload, no LLM.",
+  "description": "Race cards for climbs: pacing plans for hill-climb races from your own ride files, with power targets by section, the anaerobic reserve, low/normal/good-day plans and heart-rate checks. Runs locally; no account, no upload, no LLM.",
   "license": "MIT",
   "author": "George Lee",
-  "homepage": "https://github.com/georgejlee/ride-planner#readme",
+  "homepage": "https://github.com/georgejlee/climbcard#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/georgejlee/ride-planner.git"
+    "url": "git+https://github.com/georgejlee/climbcard.git"
   },
   "bugs": {
-    "url": "https://github.com/georgejlee/ride-planner/issues"
+    "url": "https://github.com/georgejlee/climbcard/issues"
   },
   "keywords": [
     "cycling",
@@ -29,7 +29,7 @@
     "node": ">=20"
   },
   "bin": {
-    "ride-planner": "cli/rp.js"
+    "climbcard": "cli/climbcard.js"
   },
   "files": [
     "cli/",
@@ -42,8 +42,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test 'test/*.test.js'",
-    "rp": "node cli/rp.js",
+    "test": "node --test test/*.test.js",
+    "cli": "node cli/climbcard.js",
     "web": "node scripts/serve.mjs",
     "samples": "node scripts/make-samples.mjs",
     "format": "npx --yes prettier@3.3.3 --write \"**/*.{js,mjs,css,html}\"",
