@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (2026-12-01)
+## 0.1.0 (2026-12-03)
 
-First public release.
+First public release. Try it at <https://georgejlee.github.io/climbcard/>.
 
 - **Plans for any climb.** Courses come from a ride or route file (FIT, FIT.GZ, TCX, GPX). They're
   placed by segment length and elevations, a lap, end points or the whole file, or reversed from a
