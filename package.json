@@ -1,0 +1,52 @@
+{
+  "name": "ride-planner",
+  "version": "0.1.0",
+  "description": "Local, open-source pacing plans for climbs and hill-climb races: power targets by section, the anaerobic reserve, a low/normal/good-day range and heart-rate checks, from your own ride files. No account, no upload, no LLM.",
+  "license": "MIT",
+  "author": "George Lee",
+  "homepage": "https://github.com/georgejlee/ride-planner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/georgejlee/ride-planner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/georgejlee/ride-planner/issues"
+  },
+  "keywords": [
+    "cycling",
+    "pacing",
+    "power",
+    "hill climb",
+    "w-prime",
+    "critical power",
+    "fit",
+    "gpx",
+    "tcx",
+    "strava"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ride-planner": "cli/rp.js"
+  },
+  "files": [
+    "cli/",
+    "engine/",
+    "web/",
+    "examples/",
+    "scripts/serve.mjs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test 'test/*.test.js'",
+    "rp": "node cli/rp.js",
+    "web": "node scripts/serve.mjs",
+    "samples": "node scripts/make-samples.mjs",
+    "format": "npx --yes prettier@3.3.3 --write \"**/*.{js,mjs,css,html}\"",
+    "format:check": "npx --yes prettier@3.3.3 --check \"**/*.{js,mjs,css,html}\""
+  }
+}

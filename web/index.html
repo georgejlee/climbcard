@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Same policy the local server sends: this page loads and fetches from its own origin only, plus the
+       USGS elevation service when the rider picks USGS elevation (the climb's positions, nothing else). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self' https://elevation.nationalmap.gov; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Ride Planner</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 14 6 6l3 4 2-3 4 7z' fill='%232a78d6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <h1>Ride Planner</h1>
+        <span
+          class="badge"
+          title="The file is read in this browser tab and never uploaded; inputs are kept in this browser only. With USGS elevation, the climb's positions (nothing else) are sent to the USGS elevation service."
+          >Local · file never uploaded</span
+        >
+      </div>
+      <select id="example" class="example-pick" aria-label="Try an example">
+        <option value="">Try an example…</option>
+        <option value="mt-charlie">Mt Charlie · 4 mi · 22 min</option>
+        <option value="diablo-north-gate">Diablo North Gate · 6.5 mi · mass start</option>
+        <option value="mt-hamilton">Mt Hamilton · 18 mi · 1½ hours</option>
+      </select>
+    </header>
+
+    <main class="layout">
+      <!-- Each input card folds to a one-line summary once it's filled. app.js decides which are open. -->
+      <form class="inputs" id="inputs" autocomplete="off">
+        <details class="card fold" id="card-file">
+          <summary>
+            <span class="step">1</span>
+            <h2>Ride or route file</h2>
+            <span class="fold-edit" aria-hidden="true"></span>
+            <span class="fold-sum" id="sum-file"></span>
+          </summary>
+          <div class="fold-body">
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept=".fit,.gz,.tcx,.gpx" />
+              <span class="drop-main">Drop a FIT, FIT.GZ, TCX or GPX file here</span>
+              <span class="drop-sub"
+                >or <span class="link">choose one</span>. It's read in this tab and never
+                uploaded.</span
+              >
+            </label>
+            <div id="file-info" class="file-info" hidden>
+              <div class="file-head">
+                <div>
+                  <div class="file-name" id="file-name"></div>
+                  <div class="muted small" id="file-meta"></div>
+                </div>
+                <button
+                  type="button"
+                  id="forget"
+                  class="ghost small"
+                  title="Remove the file from this page and from browser storage"
+                >
+                  Forget
+                </button>
+              </div>
+              <div
+                id="overview"
+                class="overview"
+                aria-label="Whole file elevation, with the matched segment shaded"
+              ></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="card fold" id="card-seg">
+          <summary>
+            <span class="step">2</span>
+            <h2>Segment</h2>
+            <span class="fold-edit" aria-hidden="true"></span>
+            <span class="fold-sum" id="sum-seg"></span>
+          </summary>
+          <div class="fold-body">
+            <div
+              class="seg-control find-mode"
+              role="radiogroup"
+              aria-label="How to find the climb in the file"
+            >
+              <label
+                ><input type="radio" name="seg-find" value="elev" checked /><span
+                  >Elevation</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="seg-find" value="points" /><span>End points</span></label
+              >
+              <label><input type="radio" name="seg-find" value="lap" /><span>Lap</span></label>
+              <label
+                ><input type="radio" name="seg-find" value="whole" /><span>Whole file</span></label
+              >
+            </div>
+            <p class="hint" id="seg-hint">
+              Type what the segment's Strava page shows. The planner finds that stretch in your
+              file.
+            </p>
+            <div class="grid2">
+              <label class="field span2"
+                >Name<input id="seg-name" type="text" placeholder="Mountain Charlie"
+              /></label>
+              <label class="field"
+                >Length <span class="opt" id="seg-length-opt" hidden>optional</span>
+                <span class="with-unit"
+                  ><input
+                    id="seg-length"
+                    type="number"
+                    step="0.001"
+                    min="0"
+                    inputmode="decimal"
+                    placeholder="4.027"
+                  /><select id="seg-length-unit">
+                    <option value="mi">mi</option>
+                    <option value="km">km</option>
+                  </select></span
+                >
+              </label>
+              <label class="field"
+                >Known time <span class="opt">optional</span>
+                <input id="seg-time" type="text" placeholder="26:43" inputmode="numeric" />
+              </label>
+            </div>
+            <div id="find-elev">
+              <div class="seg-mode" role="radiogroup" aria-label="Elevation input">
+                <label
+                  ><input type="radio" name="seg-mode" value="ends" checked /> Start and end
+                  elevation</label
+                >
+                <label><input type="radio" name="seg-mode" value="net" /> Net climb</label>
+              </div>
+              <div class="grid3" id="seg-ends">
+                <label class="field"
+                  >Start<input
+                    id="seg-start"
+                    type="number"
+                    step="1"
+                    inputmode="decimal"
+                    placeholder="850"
+                /></label>
+                <label class="field"
+                  >End<input
+                    id="seg-end"
+                    type="number"
+                    step="1"
+                    inputmode="decimal"
+                    placeholder="1934"
+                /></label>
+                <label class="field"
+                  >Unit<select id="seg-elev-unit">
+                    <option value="ft">ft</option>
+                    <option value="m">m</option>
+                  </select></label
+                >
+              </div>
+            </div>
+            <div class="grid2 find-more" id="find-points" hidden>
+              <label class="field span2"
+                >Start <span class="opt">lat, lon</span
+                ><input
+                  id="seg-startpt"
+                  type="text"
+                  placeholder="37.43810, -121.87280"
+                  autocomplete="off"
+                  spellcheck="false"
+              /></label>
+              <label class="field span2"
+                >End <span class="opt">lat, lon</span
+                ><input
+                  id="seg-endpt"
+                  type="text"
+                  placeholder="37.44120, -121.84390"
+                  autocomplete="off"
+                  spellcheck="false"
+              /></label>
+            </div>
+            <div class="find-more" id="find-lap" hidden>
+              <label class="field">Lap<select id="seg-lap"></select></label>
+            </div>
+            <div class="grid3" id="seg-net" hidden>
+              <label class="field span2"
+                >Net climb
+                <span class="opt" id="seg-net-opt">"Elev Difference", not total gain</span
+                ><input id="seg-netv" type="number" step="1" inputmode="decimal" placeholder="1084"
+              /></label>
+              <label class="field"
+                >Unit<select id="seg-net-unit">
+                  <option value="ft">ft</option>
+                  <option value="m">m</option>
+                </select></label
+              >
+            </div>
+            <label class="check"
+              ><input id="seg-reverse" type="checkbox" /> Reversed: the file goes down this
+              road</label
+            >
+            <div class="elev-src">
+              <div class="label">Elevation</div>
+              <div class="seg-control" role="radiogroup" aria-label="Elevation for the plan">
+                <label
+                  ><input type="radio" name="seg-elev" value="file" checked /><span
+                    >File</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="seg-elev" value="both" /><span
+                    >File, checked by USGS</span
+                  ></label
+                >
+                <label><input type="radio" name="seg-elev" value="dem" /><span>USGS</span></label>
+              </div>
+              <p class="hint" id="elev-hint"></p>
+            </div>
+            <div id="matches" class="matches" hidden></div>
+          </div>
+        </details>
+
+        <details class="card fold" id="card-sec">
+          <summary>
+            <span class="step">3</span>
+            <h2>Sections</h2>
+            <span class="fold-edit" aria-hidden="true"></span>
+            <span class="fold-sum" id="sum-sec"></span>
+          </summary>
+          <div class="fold-body">
+            <div class="seg-control" role="radiogroup" aria-label="Sections">
+              <label
+                ><input type="radio" name="sec-mode" value="typed" checked /><span
+                  >Typed</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="sec-mode" value="auto" /><span
+                  >Automatic (draft)</span
+                ></label
+              >
+            </div>
+            <div class="table-wrap">
+              <table class="sec-table" id="sec-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th id="sec-from-h">From mi</th>
+                    <th id="sec-to-h">To mi</th>
+                    <th title="Highest target, in watts over the day's CP">Cap +W</th>
+                    <th title="Finish kick (last section only)">Kick</th>
+                    <th><span class="sr">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="hint" id="auto-note" hidden>
+              Automatic sections come from the engine's own fine plan. The typed table is kept for
+              comparison.
+            </p>
+            <div class="row-buttons">
+              <button type="button" id="sec-add" class="ghost small">+ Add section</button>
+              <label class="button ghost small"
+                >Load JSON…<input type="file" id="sec-load" accept=".json,application/json" hidden
+              /></label>
+              <button type="button" id="sec-save" class="ghost small">Download JSON</button>
+            </div>
+            <details class="sub" id="ref-details">
+              <summary>Reference length: <span id="ref-sum">segment length</span></summary>
+              <label class="field ref-len"
+                >Section miles are measured on a length of
+                <span class="with-unit"
+                  ><input
+                    id="sec-ref"
+                    type="number"
+                    step="0.001"
+                    min="0"
+                    inputmode="decimal"
+                  /><span class="unit" id="sec-ref-unit">mi</span></span
+                >
+                <span class="hint"
+                  >Strava's length if you typed the miles from a Strava profile. Blank uses the
+                  segment length.</span
+                >
+              </label>
+            </details>
+          </div>
+        </details>
+
+        <details class="card fold" id="card-cond">
+          <summary>
+            <span class="step">4</span>
+            <h2>Conditions</h2>
+            <span class="fold-edit" aria-hidden="true"></span>
+            <span class="fold-sum" id="sum-cond"></span>
+          </summary>
+          <div class="fold-body">
+            <div class="grid2">
+              <label class="field"
+                >Temperature<span class="with-unit"
+                  ><input
+                    id="env-temp"
+                    type="number"
+                    step="1"
+                    inputmode="decimal"
+                    value="15"
+                  /><span class="unit">°C</span></span
+                ></label
+              >
+              <label class="field"
+                >Descent cap<span class="with-unit"
+                  ><input id="env-cap" type="number" step="1" min="5" inputmode="decimal" /><span
+                    class="unit"
+                    >km/h</span
+                  ></span
+                ></label
+              >
+              <label class="field"
+                >Model
+                <select id="env-mode">
+                  <option value="dynamic">Dynamic</option>
+                  <option value="steady">Steady (hand model)</option>
+                </select>
+              </label>
+              <label class="check"><input id="env-mass" type="checkbox" /> Mass start</label>
+            </div>
+          </div>
+        </details>
+
+        <details class="card fold" id="card-rider">
+          <summary>
+            <span class="step">5</span>
+            <h2>Rider</h2>
+            <span class="fold-edit" aria-hidden="true"></span>
+            <span class="fold-sum" id="sum-rider"></span>
+          </summary>
+          <div class="fold-body">
+            <p class="notice" id="rider-example" hidden>
+              These are an example rider's numbers. Put in your own total mass, a good-day ceiling
+              (your FTP is a fine start) and threshold heart rate, or load a profile JSON.
+              <a
+                href="https://github.com/georgejlee/ride-planner/blob/main/docs/rider-profile.md"
+                target="_blank"
+                rel="noopener"
+                >What each number means</a
+              >.
+            </p>
+            <p class="ceilings" id="ceilings"></p>
+            <label class="toggle"
+              ><input type="checkbox" id="prov-toggle" /> Show where each number came from</label
+            >
+            <div id="rider-fields" class="rider-fields"></div>
+            <div class="row-buttons">
+              <button type="button" id="rider-save" class="ghost small">Download JSON</button>
+              <label class="button ghost small"
+                >Load JSON…<input
+                  type="file"
+                  id="rider-load"
+                  accept=".json,application/json"
+                  hidden
+              /></label>
+              <button type="button" id="rider-reset" class="ghost small">
+                Reset to the example rider
+              </button>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="status" id="status"></div>
+        <div class="empty" id="empty">
+          <h2>Plan a climb</h2>
+          <ol>
+            <li>Drop in a ride or route file that covers the climb.</li>
+            <li>
+              Say where the climb is: by its length and elevations, its end points, a lap, or the
+              whole file.
+            </li>
+            <li>Type the sections, load a sections JSON, or switch to automatic.</li>
+          </ol>
+          <p class="muted">
+            The plan updates as you change anything. To see one right away, pick a climb from "Try
+            an example" at the top: it loads a sample ride and fills in every card.
+          </p>
+        </div>
+        <div id="plan-out" hidden></div>
+      </section>
+    </main>
+    <div id="tooltip" class="tooltip" role="status" hidden></div>
+  </body>
+</html>

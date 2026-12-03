@@ -1,0 +1,58 @@
+{
+  "name": "Mt Hamilton",
+  "note": "Section boundaries typed from the Mt Hamilton race card (Strava segment 6144714 miles, given Nov 25 2026). The final climb is split at mile 15.0, where the result table splits it.",
+  "lengthMi": 18.21,
+  "sections": [
+    {
+      "name": "Lower climb",
+      "fromMi": 0,
+      "toMi": 3.4
+    },
+    {
+      "name": "Flat",
+      "fromMi": 3.4,
+      "toMi": 4.5
+    },
+    {
+      "name": "Second climb",
+      "fromMi": 4.5,
+      "toMi": 5.9
+    },
+    {
+      "name": "Descent to Grant Ranch",
+      "fromMi": 5.9,
+      "toMi": 7.7
+    },
+    {
+      "name": "Grant Ranch climb",
+      "fromMi": 7.7,
+      "toMi": 10.6
+    },
+    {
+      "name": "Top",
+      "fromMi": 10.6,
+      "toMi": 10.9
+    },
+    {
+      "name": "Descent to Smith Creek",
+      "fromMi": 10.9,
+      "toMi": 11.9
+    },
+    {
+      "name": "Final climb, lower",
+      "fromMi": 11.9,
+      "toMi": 15
+    },
+    {
+      "name": "Final climb, upper",
+      "fromMi": 15,
+      "toMi": 17.9
+    },
+    {
+      "name": "Finish",
+      "fromMi": 17.9,
+      "toMi": 18.21,
+      "kick": true
+    }
+  ]
+}

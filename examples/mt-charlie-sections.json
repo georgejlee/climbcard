@@ -1,0 +1,70 @@
+{
+  "name": "Mountain Charlie",
+  "note": "Section boundaries and caps typed from the Mountain Charlie race card (Strava segment miles). capOverCP: the card's 250 W walls and 255 W steep caps at a 225 W normal-day ceiling.",
+  "lengthMi": 4.027,
+  "sections": [
+    {
+      "name": "Lower climb",
+      "fromMi": 0,
+      "toMi": 0.65
+    },
+    {
+      "name": "Easier stretch",
+      "fromMi": 0.65,
+      "toMi": 1.15
+    },
+    {
+      "name": "Ramp",
+      "fromMi": 1.15,
+      "toMi": 1.4
+    },
+    {
+      "name": "First dip",
+      "fromMi": 1.4,
+      "toMi": 1.65
+    },
+    {
+      "name": "Two walls",
+      "fromMi": 1.65,
+      "toMi": 1.95,
+      "capOverCP": 25
+    },
+    {
+      "name": "Flat",
+      "fromMi": 1.95,
+      "toMi": 2.2
+    },
+    {
+      "name": "Steep",
+      "fromMi": 2.2,
+      "toMi": 2.45,
+      "capOverCP": 30
+    },
+    {
+      "name": "Rollers",
+      "fromMi": 2.45,
+      "toMi": 2.7
+    },
+    {
+      "name": "Kicker",
+      "fromMi": 2.7,
+      "toMi": 2.8
+    },
+    {
+      "name": "Second dip",
+      "fromMi": 2.8,
+      "toMi": 3
+    },
+    {
+      "name": "Final climb",
+      "fromMi": 3,
+      "toMi": 3.85
+    },
+    {
+      "name": "Finish",
+      "fromMi": 3.85,
+      "toMi": 4.027,
+      "kick": true
+    }
+  ]
+}

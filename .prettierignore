@@ -1,0 +1,7 @@
+_site/
+data/
+examples/
+fixtures/
+node_modules/
+*.md
+*.json

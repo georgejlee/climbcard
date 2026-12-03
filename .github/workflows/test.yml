@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # No dependencies to install: the engine, CLI and web page use Node's standard library only.
+      - run: npm test
+      - name: Formatting (Prettier, pinned; a dev tool only, nothing is installed)
+        if: matrix.node == 22
+        run: npm run format:check
+      - name: CLI smoke test on a sample ride
+        run: node cli/rp.js plan --file examples/mt-charlie.tcx --segment "length=4.027mi,start=850ft,end=1934ft" --sections examples/mt-charlie-sections.json --temp 13 --mass-start
+      - name: Package contents
+        run: npm pack --dry-run

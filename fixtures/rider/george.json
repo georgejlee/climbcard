@@ -1,0 +1,58 @@
+{
+  "name": "George",
+  "units": "imperial",
+  "totalMassKg": { "value": 73.9, "source": "Six climbs with barometer error removed: whole climbs fit 155-173 lb (mean 163); steep stretches (5% and over) 157-161 lb.", "confidence": "fitted, 6 rides", "date": "2026-11-16" },
+  "massKg": { "value": 63.5, "source": "entered", "confidence": "entered", "date": "2026-08-14" },
+  "bikeKitKg": { "value": 12, "source": "hand-run hill-climb plans; superseded by totalMassKg", "confidence": "entered" },
+  "CdA": { "value": 0.32, "source": "typical for drops/hoods mix; not measured", "confidence": "typical" },
+  "Crr": { "value": 0.005, "source": "typical road tire", "confidence": "typical" },
+  "eta": { "value": 0.975, "source": "typical drivetrain", "confidence": "typical" },
+  "ftp": { "value": 233, "source": "20-minute test, 244 W", "confidence": "measured" },
+  "cp": {
+    "good": { "value": 235, "source": "fallback with fewer than 3 recent fits: best recent fit rounded down to 5 W", "confidence": "fitted, 3 efforts" },
+    "range": { "rule": "median of recent fits, ± half their spread (at least 5 W); not normalised for heat", "recentDays": 120, "minHalfWidth": 5 },
+    "fits": [
+      { "date": "2026-10-31", "ride": "BoFax", "cp": 232.2, "wpJ": 19000, "durS": 3578, "tempC": 12, "emptied": false, "note": "rp ceiling --lap 2 time=59:37. 5.8 kJ left after the descents and the kick, so a floor: the day was at least this." },
+      { "date": "2026-11-07", "ride": "Calaveras", "cp": 222.3, "wpJ": 19000, "durS": 2739, "tempC": 21, "emptied": true, "note": "rp ceiling --lap 2 time=45:38. Warm and sunny (19-23 °C)." },
+      { "date": "2026-11-14", "ride": "Mt Charlie", "cp": 237.1, "wpJ": 19000, "durS": 1421, "tempC": 13.5, "emptied": true, "note": "rp ceiling by segment search (length=4.027mi,start=850ft,end=1934ft)." },
+      { "date": "2026-11-17", "ride": "Kings 20-min test", "cp": 226.6, "wpJ": 19000, "durS": 1201, "tempC": 9, "emptied": true, "note": "rp ceiling --lap 25, starting from a full reserve (229 from 16.5 kJ after the protocol's sprints)." },
+      { "date": "2026-11-21", "ride": "Diablo North Gate", "cp": 235.8, "wpJ": 19000, "durS": 2244, "tempC": 11, "emptied": true, "note": "rp ceiling --lap 3 (the press at the mass-start go)." },
+      { "date": "2026-10-25", "ride": "Mines", "cp": 213.0, "wpJ": 19000, "durS": 4196, "tempC": 22, "emptied": false, "use": false, "note": "70 minutes, not emptied (7.9 kJ left): a long-effort point, not a ceiling fit." }
+    ]
+  },
+  "WpJ": { "value": 19000, "source": "BoFax and Mt Charlie W′bal fits; power-curve models give 13.5-19.6 kJ", "confidence": "fitted, loosely" },
+  "longEffortK": { "value": 0.075, "source": "fallback, used only without long-effort points in powerCurve: 60-min best 223 W (BoFax) against CP ~230", "confidence": "one ride" },
+  "powerCurve": {
+    "source": "W: best average power from rp curve over nine ride files (Aug 12 - Nov 26 2026). The Sep 5 test (244 W for 20 min) isn't among them. np: whole hard efforts from rp ceiling, the upper line of them (Mines 70 min NP 214 and Calaveras 46 min NP 226 sit under it). Hamilton's NP includes its fade after ~68 min.",
+    "date": "2026-11-29",
+    "points": [
+      { "s": 5, "W": 918 }, { "s": 15, "W": 769 }, { "s": 30, "W": 450 }, { "s": 60, "W": 345 }, { "s": 90, "W": 289 },
+      { "s": 120, "W": 287 }, { "s": 180, "W": 282 }, { "s": 300, "W": 268 }, { "s": 600, "W": 249 }, { "s": 1200, "W": 241 },
+      { "s": 1800, "W": 239 }, { "s": 2400, "W": 227 }, { "s": 3600, "W": 223 }, { "s": 4800, "W": 209 }, { "s": 5400, "W": 207 }, { "s": 6000, "W": 202 },
+      { "s": 2244, "np": 238, "ride": "Diablo North Gate", "date": "2026-11-21" },
+      { "s": 3578, "np": 233, "ride": "BoFax", "date": "2026-10-31" },
+      { "s": 5865, "np": 211, "ride": "Mt Hamilton", "date": "2026-11-26" }
+    ]
+  },
+  "longEffort": {
+    "fadePct": { "value": 0, "source": "the 98-minute point (Hamilton) already includes the rider's fade; a rider whose long bests didn't fade would set 0.02-0.03", "confidence": "one ride" }
+  },
+  "hrChecks": {
+    "a": 2.5, "b": 5, "gap": 5, "riseMin": 6,
+    "source": "low-day trigger = LTHR + a − b·ln(minutes left / 20) − max(0, riseMin − minutes in); good-day = low − gap. Fitted to the triggers on four hand-made race cards.",
+    "confidence": "fitted, 4 cards"
+  },
+  "kickOverCP": { "value": 60, "source": "hand-made cards: Mt Charlie 280 W at CP 225, BoFax 290 W at ~230, Calaveras 320 W at 230 for under a minute", "confidence": "fitted, 3 cards" },
+  "heat": {
+    "T0": { "value": 15, "source": "Calaveras vs BoFax", "confidence": "one ride" },
+    "k1": { "value": 0.005, "source": "Calaveras ~4% down at ~7 °C warmer; heat likely, not proven", "confidence": "one ride" },
+    "acclimated": false
+  },
+  "lthr": { "value": 167, "source": "intervals.icu", "confidence": "fitted" },
+  "maxHr": { "value": 184, "source": "intervals.icu", "confidence": "fitted" },
+  "lowestGear": { "chainring": 34, "cog": 36 },
+  "descentCapKmh": {
+    "twisty": { "value": 28, "source": "Mt Charlie dips Aug 12 and Nov 14, wet and dry", "confidence": "fitted, one road" },
+    "open": { "value": 41, "source": "Hamilton front side -5 to -7%", "confidence": "fitted, few roads" }
+  }
+}

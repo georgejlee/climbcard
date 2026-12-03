@@ -1,0 +1,58 @@
+{
+  "name": "Diablo North Gate",
+  "note": "Section boundaries typed from the Diablo North Gate race card (Strava segment 6860329 miles, given Nov 15 2026). The card's 'easing' at 2.65-2.8 is folded into the first climb, as in its result table.",
+  "lengthMi": 6.48,
+  "sections": [
+    {
+      "name": "Approach",
+      "fromMi": 0,
+      "toMi": 0.5
+    },
+    {
+      "name": "Dip",
+      "fromMi": 0.5,
+      "toMi": 0.7
+    },
+    {
+      "name": "Rollers",
+      "fromMi": 0.7,
+      "toMi": 1.45
+    },
+    {
+      "name": "First climb",
+      "fromMi": 1.45,
+      "toMi": 2.8
+    },
+    {
+      "name": "Steep",
+      "fromMi": 2.8,
+      "toMi": 3.3
+    },
+    {
+      "name": "Middle",
+      "fromMi": 3.3,
+      "toMi": 3.6
+    },
+    {
+      "name": "Breather",
+      "fromMi": 3.6,
+      "toMi": 3.85
+    },
+    {
+      "name": "Upper",
+      "fromMi": 3.85,
+      "toMi": 5
+    },
+    {
+      "name": "Top",
+      "fromMi": 5,
+      "toMi": 6.3
+    },
+    {
+      "name": "Finish",
+      "fromMi": 6.3,
+      "toMi": 6.48,
+      "kick": true
+    }
+  ]
+}

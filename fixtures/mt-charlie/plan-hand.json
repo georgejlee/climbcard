@@ -1,0 +1,41 @@
+{
+  "source": "Mountain Charlie race card (the author's hand-made card, Nov 9 2026) and the Nov 14 review; appendix C.2",
+  "segment": { "stravaId": 646647, "lengthMi": 4.027, "startFt": 850, "endFt": 1934, "gainFt": 1152 },
+  "handParams": { "mass": 75.5, "CdA": 0.32, "Crr": 0.005, "eta": 0.975, "tempC": 13, "capKmh": 40, "WpJ": 19000, "cp": { "low": 220, "normal": 225, "good": 230 } },
+  "plan": {
+    "timesS": { "low": 1411, "normal": 1385, "good": 1361 },
+    "apNormal": 235,
+    "npNormal": 240,
+    "reserveKJ": { "2.8": 7, "3.85": 3 },
+    "lapNPAtMile2": 235,
+    "frontLoadedGainS": 9,
+    "checksAtMi": [0.65, 1.95],
+    "targets": [
+      { "name": "Lower climb", "range": [235, 245], "lap": "4:05", "reserveKJ": 15 },
+      { "name": "Easier stretch", "range": [220, 230], "lap": "6:22", "reserveKJ": 14 },
+      { "name": "Ramp", "range": [235, 245], "lap": "7:54", "reserveKJ": 13 },
+      { "name": "First dip", "range": [145, 155], "lap": "8:35", "reserveKJ": 14 },
+      { "name": "Two walls", "range": [240, 250], "lap": "11:12", "reserveKJ": 11 },
+      { "name": "Flat", "range": [190, 200], "lap": "12:02", "reserveKJ": 11 },
+      { "name": "Steep", "range": [240, 250], "lap": "14:21", "reserveKJ": 8 },
+      { "name": "Rollers", "range": [205, 215], "lap": "15:26", "reserveKJ": 8 },
+      { "name": "Kicker", "range": [245, 250], "lap": "16:25", "reserveKJ": 7 },
+      { "name": "Second dip", "range": [155, 165], "lap": "16:59", "reserveKJ": 8 },
+      { "name": "Final climb", "range": [240, 245], "lap": "22:08", "reserveKJ": 3 },
+      { "name": "Finish", "range": [280, 300], "lap": "23:05", "reserveKJ": 0 }
+    ]
+  },
+  "nov14": {
+    "note": "Race (mass start, damp road, 13-14 °C). Section-average powers and lap times from the Nov 14 review table. No 1 Hz file in the repo yet.",
+    "timeS": 1374,
+    "sectionW": [239, 221, 248, 122, 258, 200, 258, 211, 257, 187, 254, 274],
+    "laps": ["4:07", "6:32", "8:04", "9:02", "11:21", "12:21", "14:26", "15:30", "16:24", "17:01", "21:54", "22:54"]
+  },
+  "aug12": {
+    "note": "Strava: 26:43 at 186 W, NP 195. Hand model at that power on Strava's profile: 27:49. On the Edge's own distance the climb from 850 to 1,934 ft is 4.10 mi and 1629 s.",
+    "stravaTimeS": 1603,
+    "handModelS": 1669,
+    "avgW": 186,
+    "np": 195
+  }
+}

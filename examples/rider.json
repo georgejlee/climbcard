@@ -1,0 +1,29 @@
+{
+  "name": "Example rider",
+  "units": "imperial",
+  "totalMassKg": { "value": 80, "source": "example: replace with you + bike + kit + bottles, in kg", "confidence": "example" },
+  "CdA": { "value": 0.32, "source": "typical for a road bike on the hoods; only matters on flats and descents", "confidence": "typical" },
+  "Crr": { "value": 0.005, "source": "typical road tyre on good pavement", "confidence": "typical" },
+  "eta": { "value": 0.975, "source": "typical drivetrain efficiency", "confidence": "typical" },
+  "cp": {
+    "good": { "value": 255, "source": "example: your ceiling on a good day. Start from your FTP; replace with ceiling fits from rp ceiling once you have three hard efforts", "confidence": "example" },
+    "range": { "recentDays": 120, "minHalfWidth": 5 },
+    "fits": []
+  },
+  "WpJ": { "value": 18000, "source": "example: anaerobic reserve (W′) in joules; 15–22 kJ is typical", "confidence": "example" },
+  "kickOverCP": { "value": 60, "source": "how far over CP the finish kick goes", "confidence": "typical" },
+  "longEffortK": { "value": 0.075, "source": "used only without long efforts on the power curve: the ceiling drops by k·ln(T / 40 min) past 40 minutes", "confidence": "typical" },
+  "powerCurve": { "source": "add your best power by duration with rp curve, and long whole efforts (np) with rp ceiling", "points": [] },
+  "longEffort": { "fadePct": { "value": 0, "source": "extra allowance off the long-effort ceiling; 0 when your long bests already include your fade", "confidence": "typical" } },
+  "hrChecks": { "a": 2.5, "b": 5, "gap": 5, "riseMin": 6, "source": "default heart-rate trigger rule: low = LTHR + a − b·ln(minutes left / 20) − max(0, riseMin − minutes in); good = low − gap", "confidence": "default" },
+  "lthr": { "value": 165, "source": "example: your lactate-threshold heart rate (bpm); leave it out for no heart-rate triggers", "confidence": "example" },
+  "heat": {
+    "T0": { "value": 15, "source": "temperature (°C) above which the ceiling is cut", "confidence": "default" },
+    "k1": { "value": 0.005, "source": "cut per °C above T0", "confidence": "default" },
+    "acclimated": false
+  },
+  "descentCapKmh": {
+    "twisty": { "value": 30, "source": "the speed you'd hold on a twisty descent or dip (km/h)", "confidence": "example" },
+    "open": { "value": 45, "source": "the speed you'd hold on an open descent (km/h)", "confidence": "example" }
+  }
+}
