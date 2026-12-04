@@ -1,4 +1,4 @@
-# Climbcard
+# <img src="docs/images/logo.svg" alt="" width="40" height="40" align="top"> Climbcard
 
 **Race cards for climbs: pacing plans for hill-climb races, made from your own ride files.**
 

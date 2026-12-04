@@ -163,6 +163,16 @@ select {
   gap: 10px;
   flex-wrap: wrap;
 }
+/* The logo: the favicon drawing, which is the form made for small sizes, beside the name. */
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wordmark img {
+  display: block;
+  flex: none;
+}
 .badge {
   font-size: 11px;
   color: var(--good);

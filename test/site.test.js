@@ -27,6 +27,10 @@ test('built site: every import and import.meta.url path resolves inside it', () 
       'name="description"',
     ])
       assert.ok(front.includes(tag), `front page has ${tag}`);
+    assert.ok(
+      front.includes('href="web/favicon.svg"') && existsSync(join(out, 'web', 'favicon.svg')),
+      'favicon',
+    );
     const image = /property="og:image" content="https:\/\/[^/]+\/climbcard\/([^"]+)"/.exec(front);
     assert.ok(
       image && existsSync(join(out, image[1])),
